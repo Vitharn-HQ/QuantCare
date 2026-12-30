@@ -9,10 +9,17 @@ from scipy import optimize
 
 app = FastAPI(title="QuantCare API", version="1.0.0")
 
+@app.middleware("http")
+async def mark_demo(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Vitharn-Demo"] = "synthetic"
+    return response
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173", "http://127.0.0.1:4173", "http://localhost:4173"],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -145,7 +152,7 @@ class PatientRequest(BaseModel):
 
 @app.get("/")
 async def root():
-    return {"message": "QuantCare API - Quantum Personalized Medicine"}
+    return {"message": "QuantCare API - Quantum Personalized Medicine (synthetic demo)"}
 
 @app.get("/patients")
 async def get_patients():
@@ -193,6 +200,8 @@ async def simulate_treatment(request: PatientRequest):
     - Predict treatment outcomes
     - Estimate side effects
     """
+    if request.genomic_data != "DEMO":
+        raise HTTPException(status_code=422, detail="Use fictional DEMO input only; do not submit genomic data")
     result = quantum.simulate_quantum_treatment({
         'optimal': np.random.rand(10)
     })
@@ -214,6 +223,8 @@ async def analyze_genomics(patient_id: int):
     - Predict disease risk
     - Recommend personalized treatments
     """
+    if not any(p["id"] == patient_id for p in quantum.patients):
+        raise HTTPException(status_code=404, detail="Sample patient not found")
     analysis = quantum.analyze_genomic_data("ATCG" * 1000)
     
     return {
@@ -223,4 +234,4 @@ async def analyze_genomics(patient_id: int):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8018)
+    uvicorn.run(app, host="127.0.0.1", port=8018)

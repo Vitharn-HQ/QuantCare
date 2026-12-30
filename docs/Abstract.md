@@ -1,3 +1,5 @@
+> **Audit note:** This is a concept/prototype description; the current implementation uses synthetic/local demonstration data. Synthetic patients and generic numerical simulation. No genomic diagnosis, quantum treatment recommendation or clinical use. See [LABS_AUDIT.md](LABS_AUDIT.md) for verified scope.
+
 # QuantCare - Technical Abstract
 
 ## Problem Statement

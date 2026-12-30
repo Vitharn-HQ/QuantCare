@@ -4,9 +4,10 @@ import { Atom, Activity, Heart, Brain, Dna, Zap, Shield, Target } from 'lucide-r
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar } from 'recharts'
 import axios from 'axios'
 
-const API_URL = 'http://localhost:8018'
+const API_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8018').replace(/\/$/, '')
 
 function App() {
+  const [apiError, setApiError] = useState(false)
   const [patients, setPatients] = useState([])
   const [simulations, setSimulations] = useState(null)
   const [treatments, setTreatments] = useState([])
@@ -22,6 +23,7 @@ function App() {
       const response = await axios.get(`${API_URL}/patients`)
       setPatients(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch patients:', error)
     }
   }
@@ -31,6 +33,7 @@ function App() {
       const response = await axios.get(`${API_URL}/simulations`)
       setSimulations(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch simulations:', error)
     }
   }
@@ -40,6 +43,7 @@ function App() {
       const response = await axios.get(`${API_URL}/treatments`)
       setTreatments(response.data)
     } catch (error) {
+      setApiError(true)
       console.error('Failed to fetch treatments:', error)
     }
   }
@@ -55,6 +59,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#0a0a0f] via-[#0d1117] to-[#0a0a0f]">
+      <div className="demo-notice" role="status" aria-live="polite"><strong>Local demo · synthetic data.</strong> Synthetic patients and generic numerical simulation. No genomic diagnosis, quantum treatment recommendation or clinical use.</div>
+      {apiError && <div className="demo-notice" role="alert">Local API unavailable or request failed. Start the documented backend and retry. <button type="button" onClick={() => window.location.reload()}>Retry</button></div>}
       {/* Header */}
       <motion.header
         initial={{ y: -100, opacity: 0 }}

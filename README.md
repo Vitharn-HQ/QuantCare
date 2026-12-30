@@ -1,3 +1,5 @@
+> **Labs audit status: demonstration only.** Synthetic patients and generic numerical simulation. No genomic diagnosis, quantum treatment recommendation or clinical use. Backend-dependent prototype: frontend requests local FastAPI endpoints; no external system integrations. See [audit and run instructions](docs/LABS_AUDIT.md) for tested capabilities and limitations. Historical feature descriptions below are design ambitions, not validated product claims.
+
 # ⚛️ QuantCare
 
 ![Python](https://img.shields.io/badge/Python-3.9+-blue.svg)
